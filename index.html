@@ -315,7 +315,7 @@ footer .fine{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,
 
 <main class="wrap">
   <h2 class="sec" id="list">鸟种卡片</h2>
-  <p class="sec-note">按「明星度」分层排序：国家一级 → 国家二级 → 湖畔常客 → 新记录／罕见种。卡片配图为该物种的实拍照片，已压缩为 WebP 图片，滚动到可见区域时才加载。点击任意卡片打开介绍卡，可用上方搜索框直接搜名字、习性、别名或「一级」「鸭」「鹭」这类关键词。</p>
+  <p class="sec-note">按「明星度」分层排序：国家一级 → 国家二级 → 湖畔常客 → 新记录／罕见种。卡片配图为该物种的实拍照片，已压缩为 WebP 图片，随页面加载。点击任意卡片打开介绍卡，可用上方搜索框直接搜名字、习性、别名或「一级」「鸭」「鹭」这类关键词。</p>
   <div class="grid" id="grid"></div>
   <noscript><p style="padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-soft)">
     卡片使用 JavaScript 生成。若未显示，请用浏览器直接打开本文件并允许运行脚本；
@@ -2115,7 +2115,7 @@ let filter = "all", keyword = "", shown = [], openIdx = -1, lastFocus = null;
 function artBlock(b, fit, extra){
   const p = (typeof PHOTOS !== "undefined") && PHOTOS[b.id];
   if(!p) return `<div class="art">${birdArt(b, fit)}${extra||""}</div>`;
-  const img = `<img class="ph" src="${p.src}" width="600" height="375" loading="lazy" alt="${esc(b.cn)}（${esc(b.sci)}）实拍照片" decoding="async">`;
+  const img = `<img class="ph" src="${p.src}" width="600" height="375" alt="${esc(b.cn)}（${esc(b.sci)}）实拍照片" decoding="async">`;
   const credit = fit
     ? `<a class="ph-credit" href="${p.url}" target="_blank" rel="noopener noreferrer" title="查看原图与授权信息">照片：${esc(p.by)} · ${esc(p.lic)} · iNaturalist ↗</a>`
     : `<span class="ph-mini" title="照片：${esc(p.by)} · ${esc(p.lic)} · iNaturalist">©</span>`;
